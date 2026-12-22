@@ -4,88 +4,108 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #070b14;
+      background: #050812;
       font-family: "Inter", sans-serif;
     }
     #bg {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 46% 36%, rgba(56, 189, 248, 0.16) 0%, rgba(15, 23, 42, 0.9) 52%, #070b14 86%);
+      background: radial-gradient(circle at 50% 42%, #0f1b38 0%, #070b18 58%, #04060d 100%);
+    }
+    #orb-blue {
+      position: absolute;
+      left: -120px;
+      top: 320px;
+      width: 720px;
+      height: 720px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+    #orb-amber {
+      position: absolute;
+      right: -140px;
+      top: 460px;
+      width: 780px;
+      height: 780px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0) 70%);
     }
     #grid-bg {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-      background-size: 60px 60px;
+        linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 82px 82px;
     }
-    #card {
+    #camera {
       position: absolute;
-      left: 120px;
-      top: 296px;
-      width: 660px;
-      height: 930px;
+      inset: 0;
+      transform-origin: 540px 880px;
+    }
+    #header {
+      position: absolute;
+      left: 96px;
+      top: 210px;
+      width: 888px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
       align-items: flex-start;
-      gap: 20px;
-      color: #f8fafc;
+      gap: 18px;
     }
     #badge {
       display: inline-flex;
       align-items: center;
-      padding: 10px 20px;
+      padding: 12px 24px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
-      border: 2px solid rgba(56, 189, 248, 0.5);
+      border: 2px solid rgba(56, 189, 248, 0.55);
       color: #7dd3fc;
       font-family: "Space Mono", monospace;
       font-size: 28px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
     }
     #question {
-      font-size: 48px;
-      line-height: 1.15;
+      font-size: 66px;
+      line-height: 1.08;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: #ffffff;
     }
-    #diagram-box {
-      width: 660px;
-      height: 430px;
-      border-radius: 24px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 2px solid rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-    }
     #geo-svg {
-      width: 660px;
-      height: 430px;
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
       display: block;
     }
-    #steps-box {
-      width: 660px;
-      padding: 24px 28px;
-      border-radius: 22px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 2px solid rgba(148, 163, 184, 0.22);
+    .draw-line {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    #steps-wrap {
+      position: absolute;
+      left: 96px;
+      top: 1410px;
+      width: 888px;
+      padding: 30px 36px;
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 2px solid rgba(148, 163, 184, 0.24);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
     #formula-row {
       font-family: "Space Mono", monospace;
-      font-size: 34px;
+      font-size: 46px;
       font-weight: 700;
       color: #cbd5e1;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
     }
     #term-a {
       color: #38bdf8;
@@ -101,13 +121,15 @@
     }
     #answer-row {
       font-family: "Space Mono", monospace;
-      font-size: 46px;
+      font-size: 64px;
       font-weight: 700;
       color: #34d399;
+      text-shadow: 0 8px 30px rgba(52, 211, 153, 0.35);
       opacity: 0;
     }
     #rule-line {
-      font-size: 28px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
       color: #94a3b8;
       opacity: 0;
     }
@@ -116,54 +138,90 @@
   <div id="root" data-composition-id="main-scene" data-width="1080" data-height="1920">
     <div id="bg" data-layout-ignore>
       <div id="grid-bg" data-layout-ignore></div>
+      <div id="orb-blue" data-layout-ignore></div>
+      <div id="orb-amber" data-layout-ignore></div>
     </div>
 
-    <div id="card">
-      <div id="badge">PYTHAGORAS · 3-4-5</div>
-      <h1 id="question">Find hypotenuse c</h1>
-
-      <div id="diagram-box" data-layout-ignore>
-        <svg id="geo-svg" viewBox="0 0 660 430" fill="none" data-layout-ignore>
-          <!-- Area Square a^2 (left of AC, x: 160..262, y: 158..260) -->
-          <g id="sq-a-group" style="transform-origin: 262px 209px; opacity: 0;">
-            <rect x="160" y="158" width="102" height="102" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="3" />
-            <text x="211" y="218" fill="#7dd3fc" font-family="Space Mono, monospace" font-size="30" font-weight="700" text-anchor="middle">9</text>
-          </g>
-
-          <!-- Area Square b^2 (below CB, x: 262..398, y: 260..396) -->
-          <g id="sq-b-group" style="transform-origin: 330px 260px; opacity: 0;">
-            <rect x="262" y="260" width="136" height="136" fill="rgba(129, 140, 248, 0.2)" stroke="#818cf8" stroke-width="3" />
-            <text x="330" y="356" fill="#c7d2fe" font-family="Space Mono, monospace" font-size="34" font-weight="700" text-anchor="middle">16</text>
-          </g>
-
-          <!-- Area Square c^2 (off AB: A(262,158) B(398,260) B'(500,124) A'(364,22)) -->
-          <g id="sq-c-group" style="transform-origin: 330px 209px; opacity: 0;">
-            <polygon points="262,158 398,260 500,124 364,22" fill="rgba(251, 191, 36, 0.2)" stroke="#fbbf24" stroke-width="3" />
-            <text x="402" y="128" fill="#fde68a" font-family="Space Mono, monospace" font-size="34" font-weight="700" text-anchor="middle">25</text>
-          </g>
-
-          <!-- Right angle marker at C(262,260) -->
-          <polyline points="262,238 284,238 284,260" stroke="#94a3b8" stroke-width="3" fill="none" />
-
-          <!-- Right Triangle A(262,158), C(262,260), B(398,260) -->
-          <polygon points="262,158 262,260 398,260" fill="rgba(248, 250, 252, 0.06)" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round" />
-
-          <!-- Side labels -->
-          <text id="lbl-a" x="274" y="222" fill="#38bdf8" font-family="Space Mono, monospace" font-size="28" font-weight="700" text-anchor="start" style="opacity: 0;">a=3</text>
-          <text id="lbl-b" x="330" y="294" fill="#818cf8" font-family="Space Mono, monospace" font-size="28" font-weight="700" text-anchor="middle" style="opacity: 0;">b=4</text>
-          <text id="lbl-c-q" x="344" y="190" fill="#fbbf24" font-family="Space Mono, monospace" font-size="28" font-weight="700" text-anchor="start" style="opacity: 0;">c=?</text>
-          <text id="lbl-c-5" x="344" y="190" fill="#34d399" font-family="Space Mono, monospace" font-size="32" font-weight="700" text-anchor="start" style="opacity: 0;">c=5</text>
-        </svg>
+    <div id="camera" data-layout-ignore>
+      <div id="header">
+        <div id="badge">PYTHAGORAS · 3-4-5</div>
+        <h1 id="question">Find hypotenuse c</h1>
       </div>
 
-      <div id="steps-box">
+      <!-- Full-screen 1080x1920 geometry: 82px/unit
+           C=(376,1020), A=(376,774), B=(704,1020)
+           sq-a: x 130..376, y 774..1020 (246x246)
+           sq-b: x 376..704, y 1020..1348 (328x328)
+           sq-c: A(376,774) B(704,1020) B'(950,692) A'(622,446) -->
+      <svg id="geo-svg" viewBox="0 0 1080 1920" fill="none" data-layout-ignore>
+        <!-- Square a^2 (3x3) -->
+        <g id="sq-a-group" style="transform-origin: 376px 897px; opacity: 0;">
+          <rect x="130" y="774" width="246" height="246" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="4" />
+          <line x1="212" y1="774" x2="212" y2="1020" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
+          <line x1="294" y1="774" x2="294" y2="1020" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
+          <line x1="130" y1="856" x2="376" y2="856" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
+          <line x1="130" y1="938" x2="376" y2="938" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
+          <text x="253" y="918" fill="#bae6fd" font-family="Space Mono, monospace" font-size="68" font-weight="700" text-anchor="middle">9</text>
+        </g>
+
+        <!-- Square b^2 (4x4) -->
+        <g id="sq-b-group" style="transform-origin: 540px 1020px; opacity: 0;">
+          <rect x="376" y="1020" width="328" height="328" fill="rgba(129, 140, 248, 0.22)" stroke="#818cf8" stroke-width="4" />
+          <line x1="458" y1="1020" x2="458" y2="1348" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
+          <line x1="540" y1="1020" x2="540" y2="1348" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
+          <line x1="622" y1="1020" x2="622" y2="1348" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
+          <line x1="376" y1="1102" x2="704" y2="1102" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
+          <line x1="376" y1="1184" x2="704" y2="1184" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
+          <line x1="376" y1="1266" x2="704" y2="1266" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
+          <text x="540" y="1210" fill="#e0e7ff" font-family="Space Mono, monospace" font-size="76" font-weight="700" text-anchor="middle">16</text>
+        </g>
+
+        <!-- Square c^2 (5x5 rotated along AB) -->
+        <g id="sq-c-group" style="transform-origin: 540px 897px; opacity: 0;">
+          <polygon points="376,774 704,1020 950,692 622,446" fill="rgba(251, 191, 36, 0.22)" stroke="#fbbf24" stroke-width="4" />
+          <!-- 5x5 grid lines along AB and AA' -->
+          <line x1="441.6" y1="823.2" x2="687.6" y2="495.2" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="507.2" y1="872.4" x2="753.2" y2="544.4" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="572.8" y1="921.6" x2="818.8" y2="593.6" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="638.4" y1="970.8" x2="884.4" y2="642.8" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="425.2" y1="708.4" x2="753.2" y2="954.4" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="474.4" y1="642.8" x2="802.4" y2="888.8" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="523.6" y1="577.2" x2="851.6" y2="823.2" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <line x1="572.8" y1="511.6" x2="900.8" y2="757.6" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
+          <text x="663" y="758" fill="#fef3c7" font-family="Space Mono, monospace" font-size="84" font-weight="700" text-anchor="middle">25</text>
+        </g>
+
+        <!-- Base ghost triangle visible at frame 0 -->
+        <polygon points="376,774 376,1020 704,1020" fill="rgba(248, 250, 252, 0.06)" stroke="rgba(248, 250, 252, 0.24)" stroke-width="4" stroke-linejoin="round" />
+
+        <!-- Right angle marker at C(376,1020) -->
+        <polyline points="376,976 420,976 420,1020" stroke="#94a3b8" stroke-width="4" fill="none" />
+
+        <!-- Smooth draw-on triangle edges -->
+        <line id="edge-a" class="draw-line" pathLength="100" x1="376" y1="1020" x2="376" y2="774" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
+        <line id="edge-b" class="draw-line" pathLength="100" x1="376" y1="1020" x2="704" y2="1020" stroke="#818cf8" stroke-width="7" stroke-linecap="round" />
+        <line id="edge-c" class="draw-line" pathLength="100" x1="376" y1="774" x2="704" y2="1020" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" />
+
+        <!-- Vertex nodes -->
+        <circle cx="376" cy="774" r="9" fill="#ffffff" />
+        <circle cx="376" cy="1020" r="9" fill="#ffffff" />
+        <circle cx="704" cy="1020" r="9" fill="#ffffff" />
+
+        <!-- Crisp side labels (no overlap with 9, 16, 25) -->
+        <text id="lbl-a" x="402" y="914" fill="#7dd3fc" font-family="Space Mono, monospace" font-size="40" font-weight="700" text-anchor="start" style="opacity: 0;">a=3</text>
+        <text id="lbl-b" x="540" y="1000" fill="#c7d2fe" font-family="Space Mono, monospace" font-size="40" font-weight="700" text-anchor="middle" style="opacity: 0;">b=4</text>
+        <text id="lbl-c-q" x="556" y="886" fill="#fde68a" font-family="Space Mono, monospace" font-size="44" font-weight="700" text-anchor="start" style="opacity: 0;">c=?</text>
+        <text id="lbl-c-5" x="556" y="886" fill="#34d399" font-family="Space Mono, monospace" font-size="52" font-weight="700" text-anchor="start" style="opacity: 0;">c=5</text>
+      </svg>
+
+      <div id="steps-wrap">
         <div id="formula-row">
           <span id="term-a">3² = 9</span>
           <span id="term-b">+ 4² = 16</span>
           <span id="term-sum">= 25</span>
         </div>
         <div id="answer-row">c = √25 = 5</div>
-        <div id="rule-line">a² + b² = c²</div>
+        <div id="rule-line">Pythagoras: a² + b² = c²</div>
       </div>
     </div>
   </div>
@@ -171,88 +229,119 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
+    // Ambient smooth background & subtle full-screen camera motion across 0..10s
     tl.fromTo(
-      "#badge",
-      { y: 10, opacity: 0.9 },
-      { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+      "#orb-blue",
+      { x: -30, y: -20, scale: 0.94 },
+      { x: 60, y: 40, scale: 1.08, duration: 10, ease: "sine.inOut" },
       0,
     )
       .fromTo(
+        "#orb-amber",
+        { x: 20, y: 30, scale: 1.04 },
+        { x: -50, y: -40, scale: 0.92, duration: 10, ease: "sine.inOut" },
+        0,
+      )
+      .fromTo(
+        "#camera",
+        { scale: 0.985 },
+        { scale: 1.012, duration: 9.8, ease: "sine.inOut" },
+        0,
+      )
+      // Frame 0 hook + smooth triangle edge draw-on
+      .fromTo(
+        "#badge",
+        { y: 12, opacity: 0.9 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        0,
+      )
+      .to("#edge-a", { strokeDashoffset: 0, autoRound: false, duration: 0.6, ease: "power2.inOut" }, 0.1)
+      .to("#edge-b", { strokeDashoffset: 0, autoRound: false, duration: 0.65, ease: "power2.inOut" }, 0.35)
+      .to("#edge-c", { strokeDashoffset: 0, autoRound: false, duration: 0.75, ease: "power2.inOut" }, 0.65)
+      // Labels appear when voice names 3 and 4
+      .fromTo(
         "#lbl-a",
-        { opacity: 0, x: -12 },
-        { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" },
-        0.5,
+        { opacity: 0, x: -16 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+        0.65,
       )
       .fromTo(
         "#lbl-b",
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
-        1.1,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        1.15,
       )
       .fromTo(
         "#lbl-c-q",
-        { opacity: 0, scale: 0.85 },
-        { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" },
-        1.7,
+        { opacity: 0, scale: 0.84 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" },
+        1.75,
       )
+      // Area squares expand smoothly from each triangle side
       .fromTo(
         "#sq-a-group",
-        { opacity: 0, scale: 0.3 },
-        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        { opacity: 0, scaleX: 0 },
+        { opacity: 1, scaleX: 1, duration: 0.75, ease: "power3.out" },
         2.5,
       )
       .fromTo(
         "#term-a",
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
         2.7,
       )
       .fromTo(
         "#sq-b-group",
-        { opacity: 0, scale: 0.3 },
-        { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+        { opacity: 0, scaleY: 0 },
+        { opacity: 1, scaleY: 1, duration: 0.75, ease: "power3.out" },
         3.7,
       )
       .fromTo(
         "#term-b",
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
         3.9,
       )
       .fromTo(
         "#sq-c-group",
-        { opacity: 0, scale: 0.4 },
-        { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" },
+        { opacity: 0, scale: 0.35 },
+        { opacity: 1, scale: 1, duration: 0.85, ease: "power3.out" },
         4.9,
       )
       .fromTo(
         "#term-sum",
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
-        5.1,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        5.15,
       )
+      // Square root & final c = 5 reveal
       .fromTo(
         "#answer-row",
-        { opacity: 0, y: 16, scale: 0.94 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.6)" },
-        6.8,
+        { opacity: 0, y: 20, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)" },
+        6.75,
       )
       .fromTo(
         "#lbl-c-q",
         { opacity: 1 },
-        { opacity: 0, duration: 0.25, immediateRender: false },
-        7.4,
+        { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false },
+        7.35,
       )
       .fromTo(
         "#lbl-c-5",
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" },
+        { opacity: 0, scale: 0.78 },
+        { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.7)" },
+        7.5,
+      )
+      .to(
+        "#edge-c",
+        { stroke: "#34d399", duration: 0.55, ease: "power2.out" },
         7.55,
       )
       .fromTo(
         "#rule-line",
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
         8.0,
       );
 
