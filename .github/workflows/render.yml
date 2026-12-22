@@ -115,15 +115,50 @@ jobs:
         if: steps.resolve.outputs.has_targets != 'true'
         run: echo "No changed or requested HyperFrames projects to render. Skipping."
 
-      - name: Install FFmpeg and font packages
+      - name: Install FFmpeg, build tools, and font packages
         if: steps.resolve.outputs.has_targets == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core cmake build-essential
+
+      - name: Cache whisper-cli and HyperFrames models
+        if: steps.resolve.outputs.has_targets == 'true'
+        id: cache-whisper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/bin/whisper-cli
+            ~/.cache/hyperframes
+          key: whisper-cpp-${{ runner.os }}-v1
+
+      - name: Setup whisper-cli on GitHub runner
+        if: steps.resolve.outputs.has_targets == 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          if [ ! -x "$HOME/.local/bin/whisper-cli" ]; then
+            git clone --depth=1 https://github.com/jagdishpaliyaljat-dev/whisper.cpp.git /tmp/whisper.cpp
+            cmake -S /tmp/whisper.cpp -B /tmp/whisper.cpp/build \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DBUILD_SHARED_LIBS=OFF \
+              -DWHISPER_BUILD_TESTS=OFF \
+              -DWHISPER_BUILD_SERVER=OFF
+            cmake --build /tmp/whisper.cpp/build --config Release -j"$(nproc)" --target whisper-cli
+            cp /tmp/whisper.cpp/build/bin/whisper-cli "$HOME/.local/bin/whisper-cli"
+            chmod +x "$HOME/.local/bin/whisper-cli"
+            rm -rf /tmp/whisper.cpp
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "HYPERFRAMES_WHISPER_PATH=$HOME/.local/bin/whisper-cli" >> "$GITHUB_ENV"
 
       - name: Ensure HyperFrames browser
         if: steps.resolve.outputs.has_targets == 'true'
         run: pnpm exec hyperframes browser ensure
+
+      - name: Verify HyperFrames cloud environment
+        if: steps.resolve.outputs.has_targets == 'true'
+        run: |
+          "$HYPERFRAMES_WHISPER_PATH" --help | head -n 5
+          pnpm exec hyperframes doctor --json
 
       - name: Check and render compositions
         if: steps.resolve.outputs.has_targets == 'true'
