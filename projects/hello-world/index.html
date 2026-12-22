@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HyperFrames Hello World</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: #0b0e14;
+        font-family: "DejaVu Sans", system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(circle at 20% 20%, #1c2841 0%, #0b0e14 68%);
+      }
+      #scene {
+        width: 100%;
+        height: 100%;
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 140px;
+        gap: 32px;
+      }
+      #badge {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: #1e293b;
+        border: 2px solid #38bdf8;
+        color: #7dd3fc;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      #headline {
+        font-size: 108px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        max-width: 1400px;
+      }
+      #subtitle {
+        font-size: 42px;
+        line-height: 1.4;
+        color: #cbd5e1;
+        max-width: 1180px;
+      }
+      #accent-bar {
+        width: 320px;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="stage"
+      data-composition-id="hello-world"
+      data-start="0"
+      data-duration="4"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div id="scene" class="clip" data-start="0" data-duration="4" data-track-index="0">
+        <div id="badge">HyperFrames Cloud Render</div>
+        <h1 id="headline">Write HTML. Render Video.</h1>
+        <p id="subtitle">Rendered automatically with GitHub Actions at 1920x1080 · 30fps.</p>
+        <div id="accent-bar" data-layout-ignore></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#badge", { y: 16, duration: 0.5, ease: "power3.out" }, 0)
+        .from("#headline", { y: 20, scale: 0.96, duration: 0.65, ease: "power3.out" }, 0.1)
+        .from("#subtitle", { opacity: 0, y: 20, duration: 0.6, ease: "power3.out" }, 0.45)
+        .to("#accent-bar", { width: 560, duration: 1.6, ease: "power2.inOut" }, 1.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["hello-world"] = tl;
+    </script>
+  </body>
+</html>
