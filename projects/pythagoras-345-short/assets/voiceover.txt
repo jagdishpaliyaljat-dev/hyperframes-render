@@ -1,0 +1,1 @@
+A right triangle has legs three and four. Square them: nine plus sixteen equals twenty-five. Take the square root, and the hypotenuse is five.
