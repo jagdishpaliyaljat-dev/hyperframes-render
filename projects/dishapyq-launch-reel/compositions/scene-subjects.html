@@ -1,0 +1,101 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "PlexSans";
+      src: url("assets/fonts/plex-sans-latin-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "PlexSansDevanagari";
+      src: url("assets/fonts/plex-sans-devanagari-devanagari-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "PlexSansDevanagari", "PlexSans", sans-serif;
+      color: #f8fafc;
+    }
+    .safe-box {
+      position: absolute;
+      left: 130px;
+      top: 300px;
+      width: 650px;
+      height: 920px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .heading {
+      font-size: 42px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(167, 139, 250, 0.35);
+    }
+    .row-label {
+      font-size: 32px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .row-count {
+      font-family: "PlexSans", sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #34d399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-subjects" data-duration="5">
+    <div class="safe-box">
+      <div id="sub-title" class="heading">7 लाइव विषयों में 16,004 MCQs</div>
+
+      <div id="row-1" class="row">
+        <span class="row-label">राजस्थान भूगोल</span>
+        <span class="row-count">5,908</span>
+      </div>
+      <div id="row-2" class="row">
+        <span class="row-label">कला व संस्कृति</span>
+        <span class="row-count">3,870</span>
+      </div>
+      <div id="row-3" class="row">
+        <span class="row-label">राजस्थान इतिहास</span>
+        <span class="row-count">3,398</span>
+      </div>
+      <div id="row-4" class="row">
+        <span class="row-label">राजव्यवस्था (Polity)</span>
+        <span class="row-count">1,377</span>
+      </div>
+      <div id="row-5" class="row">
+        <span class="row-label">अध्ययन · विज्ञान · CA</span>
+        <span class="row-count">1,451</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.from("#sub-title", { y: 24, opacity: 0, duration: 0.25, ease: "power2.out" }, 0);
+      tl.from("#row-1", { x: -40, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.from("#row-2", { x: -40, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.95);
+      tl.from("#row-3", { x: -40, opacity: 0, duration: 0.3, ease: "power3.out" }, 1.95);
+      tl.from("#row-4", { x: -40, opacity: 0, duration: 0.3, ease: "power3.out" }, 2.95);
+      tl.from("#row-5", { x: -40, opacity: 0, duration: 0.3, ease: "power3.out" }, 3.95);
+      tl.to("#sub-title, #row-1, #row-2, #row-3, #row-4, #row-5", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 4.72);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-subjects"] = tl;
+    })();
+  </script>
+</template>

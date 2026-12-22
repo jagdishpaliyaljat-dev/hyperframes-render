@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "PlexSans";
+      src: url("assets/fonts/plex-sans-latin-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "PlexSansDevanagari";
+      src: url("assets/fonts/plex-sans-devanagari-devanagari-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "PlexSansDevanagari", "PlexSans", sans-serif;
+    }
+    .safe-box {
+      position: absolute;
+      left: 130px;
+      top: 310px;
+      width: 650px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 34px;
+      padding: 44px 36px;
+      border: 4px solid #7045d8;
+      box-shadow: 0 24px 64px rgba(112, 69, 216, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #7045d8;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .big {
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+    .purple {
+      color: #7045d8;
+    }
+    .stat-box {
+      background: #ede9fe;
+      border-radius: 22px;
+      padding: 24px 28px;
+      font-size: 36px;
+      font-weight: 700;
+      color: #3b0764;
+    }
+    .note {
+      font-size: 30px;
+      font-weight: 700;
+      color: #059669;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-vault" data-duration="3.5">
+    <div class="safe-box">
+      <div id="vault-card" class="card">
+        <div id="vault-badge" class="badge">OFFICIAL PYQ VAULT</div>
+        <div id="vault-big" class="big">
+          <span class="purple">6 CET 12th</span> पेपर्स<br />
+          719 लाइव प्रश्न
+        </div>
+        <div id="vault-stat" class="stat-box">
+          RPSC &amp; RSSB की आधिकारिक उत्तर कुंजी सहित
+        </div>
+        <div id="vault-note" class="note">
+          ✓ बिना लॉगिन तुरंत अभ्यास शुरू करें
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.from("#vault-card", { scale: 0.9, opacity: 0, duration: 0.35, ease: "back.out(1.4)" }, 0);
+      tl.from("#vault-stat", { y: 24, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.65);
+      tl.from("#vault-note", { y: 20, opacity: 0, duration: 0.3, ease: "power2.out" }, 1.25);
+      tl.to("#vault-card", { opacity: 0, scale: 0.95, duration: 0.25, ease: "power2.in" }, 3.22);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-vault"] = tl;
+    })();
+  </script>
+</template>

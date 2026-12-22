@@ -1,0 +1,112 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "PlexSans";
+      src: url("assets/fonts/plex-sans-latin-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "PlexSansDevanagari";
+      src: url("assets/fonts/plex-sans-devanagari-devanagari-700.woff2") format("woff2");
+      font-weight: 700;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "PlexSansDevanagari", "PlexSans", sans-serif;
+      color: #f8fafc;
+    }
+    .safe-box {
+      position: absolute;
+      left: 130px;
+      top: 310px;
+      width: 650px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .title {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .omr-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 26px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(167, 139, 250, 0.45);
+    }
+    .bubble {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      border: 4px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "PlexSans", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: transparent;
+    }
+    .bubble-e {
+      border-color: #a78bfa;
+      color: #ffffff;
+    }
+    .feat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .feat {
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: rgba(112, 69, 216, 0.25);
+      border-left: 6px solid #34d399;
+      font-size: 32px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-omr" data-duration="3.5">
+    <div class="safe-box">
+      <div id="omr-title" class="title">
+        असली 5th Option (E)<br />OMR मॉक सिम्युलेटर
+      </div>
+      <div id="omr-row" class="omr-row">
+        <div class="bubble">A</div>
+        <div class="bubble">B</div>
+        <div class="bubble">C</div>
+        <div class="bubble">D</div>
+        <div id="bubble-e" class="bubble bubble-e">E</div>
+      </div>
+      <div class="feat-list">
+        <div id="omr-f1" class="feat">✓ 1/3rd नेगेटिव मार्किंग + 10% अलर्ट</div>
+        <div id="omr-f2" class="feat">✓ Mistake Bank व ऑफलाइन PWA</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.from("#omr-title, #omr-row", { y: 28, opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+      tl.to("#bubble-e", { backgroundColor: "#7045d8", borderColor: "#ffffff", scale: 1.15, duration: 0.3, ease: "back.out(2)" }, 0.9);
+      tl.from("#omr-f1", { x: -30, opacity: 0, duration: 0.3, ease: "power2.out" }, 1.3);
+      tl.from("#omr-f2", { x: -30, opacity: 0, duration: 0.3, ease: "power2.out" }, 1.8);
+      tl.to("#omr-title, #omr-row, #omr-f1, #omr-f2", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 3.22);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-omr"] = tl;
+    })();
+  </script>
+</template>
