@@ -115,21 +115,22 @@ jobs:
         if: steps.resolve.outputs.has_targets != 'true'
         run: echo "No changed or requested HyperFrames projects to render. Skipping."
 
-      - name: Install FFmpeg, build tools, and font packages
+      - name: Install FFmpeg, build tools, TTS system deps, and font packages
         if: steps.resolve.outputs.has_targets == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core cmake build-essential
+          sudo apt-get install -y ffmpeg fonts-dejavu-core cmake build-essential espeak-ng libsndfile1 python3-venv
 
-      - name: Cache whisper-cli and HyperFrames models
+      - name: Cache whisper-cli, Kokoro TTS venv, and HyperFrames models
         if: steps.resolve.outputs.has_targets == 'true'
-        id: cache-whisper
+        id: cache-cloud-tools
         uses: actions/cache@v4
         with:
           path: |
             ~/.local/bin/whisper-cli
+            ~/.venvs/kokoro
             ~/.cache/hyperframes
-          key: whisper-cpp-${{ runner.os }}-v1
+          key: cloud-tools-${{ runner.os }}-v2
 
       - name: Setup whisper-cli on GitHub runner
         if: steps.resolve.outputs.has_targets == 'true'
@@ -150,6 +151,16 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           echo "HYPERFRAMES_WHISPER_PATH=$HOME/.local/bin/whisper-cli" >> "$GITHUB_ENV"
 
+      - name: Setup Kokoro TTS (kokoro-onnx + soundfile) on GitHub runner
+        if: steps.resolve.outputs.has_targets == 'true'
+        run: |
+          if [ ! -x "$HOME/.venvs/kokoro/bin/python3" ] || ! "$HOME/.venvs/kokoro/bin/python3" -c "import kokoro_onnx, soundfile" 2>/dev/null; then
+            python3 -m venv "$HOME/.venvs/kokoro"
+            "$HOME/.venvs/kokoro/bin/pip" install --upgrade pip
+            "$HOME/.venvs/kokoro/bin/pip" install kokoro-onnx soundfile
+          fi
+          echo "HYPERFRAMES_PYTHON=$HOME/.venvs/kokoro/bin/python3" >> "$GITHUB_ENV"
+
       - name: Ensure HyperFrames browser
         if: steps.resolve.outputs.has_targets == 'true'
         run: pnpm exec hyperframes browser ensure
@@ -158,6 +169,7 @@ jobs:
         if: steps.resolve.outputs.has_targets == 'true'
         run: |
           "$HYPERFRAMES_WHISPER_PATH" --help | head -n 5
+          "$HYPERFRAMES_PYTHON" -c "import kokoro_onnx, soundfile; print('kokoro_onnx + soundfile ok')"
           pnpm exec hyperframes doctor --json
 
       - name: Check and render compositions
