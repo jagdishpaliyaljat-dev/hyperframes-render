@@ -185,11 +185,28 @@ jobs:
           for target in "${TARGET_LIST[@]}"; do
             if [ -f "projects/$target/assets/voiceover.txt" ]; then
               echo "=== Generating Kokoro TTS voiceover for projects/$target ==="
-              pnpm exec hyperframes tts \
-                --text-file "projects/$target/assets/voiceover.txt" \
-                --voice am_adam \
-                --speed 1.08 \
-                --output "projects/$target/assets/voiceover.wav"
+              TTS_VOICE="am_adam"
+              TTS_SPEED="1.08"
+              TTS_LANG=""
+              if [ -f "projects/$target/assets/tts.json" ]; then
+                TTS_VOICE=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.voice ?? "am_adam");' "projects/$target/assets/tts.json")
+                TTS_SPEED=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.speed ?? "1.08");' "projects/$target/assets/tts.json")
+                TTS_LANG=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.lang ?? "");' "projects/$target/assets/tts.json")
+              fi
+              if [ -n "$TTS_LANG" ]; then
+                pnpm exec hyperframes tts \
+                  --text-file "projects/$target/assets/voiceover.txt" \
+                  --voice "$TTS_VOICE" \
+                  --lang "$TTS_LANG" \
+                  --speed "$TTS_SPEED" \
+                  --output "projects/$target/assets/voiceover.wav"
+              else
+                pnpm exec hyperframes tts \
+                  --text-file "projects/$target/assets/voiceover.txt" \
+                  --voice "$TTS_VOICE" \
+                  --speed "$TTS_SPEED" \
+                  --output "projects/$target/assets/voiceover.wav"
+              fi
             fi
             echo "=== Checking projects/$target ==="
             pnpm exec hyperframes check --json "projects/$target"

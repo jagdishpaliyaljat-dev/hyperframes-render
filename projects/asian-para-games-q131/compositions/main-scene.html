@@ -1,0 +1,371 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: "Noto Sans Devanagari", "Inter", sans-serif;
+    }
+    #bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8fafc 66%, #f1f5f9 100%);
+    }
+    #grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    #orb-sky {
+      position: absolute;
+      left: -140px;
+      top: 260px;
+      width: 720px;
+      height: 720px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 70%);
+    }
+    #orb-gold {
+      position: absolute;
+      right: -140px;
+      top: 720px;
+      width: 760px;
+      height: 760px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.11) 0%, rgba(245, 158, 11, 0) 70%);
+    }
+    #camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 920px;
+    }
+    #header {
+      position: absolute;
+      left: 72px;
+      top: 140px;
+      width: 936px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.09);
+      border: 2px solid rgba(2, 132, 199, 0.35);
+      color: #0369a1;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    #title {
+      font-size: 54px;
+      line-height: 1.18;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    #board {
+      position: absolute;
+      left: 72px;
+      top: 370px;
+      width: 936px;
+      height: 980px;
+    }
+    .col-head {
+      position: absolute;
+      top: 0;
+      font-size: 28px;
+      font-weight: 700;
+      color: #475569;
+    }
+    #head-left {
+      left: 0;
+      width: 370px;
+    }
+    #head-right {
+      left: 506px;
+      width: 430px;
+    }
+    .match-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      color: #0f172a;
+    }
+    .left-card {
+      left: 0;
+      width: 370px;
+      height: 170px;
+    }
+    .right-card {
+      left: 506px;
+      width: 430px;
+      height: 170px;
+    }
+    .row-1 { top: 64px; }
+    .row-2 { top: 274px; }
+    .row-3 { top: 484px; }
+    .row-4 { top: 694px; }
+
+    .tag {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .card-text {
+      font-size: 31px;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+    #connectors {
+      position: absolute;
+      inset: 0;
+      width: 936px;
+      height: 980px;
+      pointer-events: none;
+    }
+    .conn-line {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    #answer-panel {
+      position: absolute;
+      left: 72px;
+      top: 1320px;
+      width: 936px;
+      padding: 28px 32px;
+      border-radius: 26px;
+      background: rgba(248, 250, 252, 0.96);
+      border: 2px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    #pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .pair-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      opacity: 0;
+    }
+    #pill-a {
+      background: rgba(2, 132, 199, 0.12);
+      border: 2px solid #0284c7;
+      color: #0369a1;
+    }
+    #pill-b {
+      background: rgba(79, 70, 229, 0.12);
+      border: 2px solid #4f46e5;
+      color: #4338ca;
+    }
+    #pill-c {
+      background: rgba(217, 119, 6, 0.12);
+      border: 2px solid #d97706;
+      color: #b45309;
+    }
+    #pill-d {
+      background: rgba(13, 148, 136, 0.12);
+      border: 2px solid #0d9488;
+      color: #0f766e;
+    }
+    #final-box {
+      padding: 20px 26px;
+      border-radius: 18px;
+      background: rgba(5, 150, 105, 0.12);
+      border: 3px solid #059669;
+      color: #065f46;
+      font-size: 40px;
+      font-weight: 800;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="main-scene" data-width="1080" data-height="1920">
+    <div id="bg" data-layout-ignore>
+      <div id="grid-bg" data-layout-ignore></div>
+      <div id="orb-sky" data-layout-ignore></div>
+      <div id="orb-gold" data-layout-ignore></div>
+    </div>
+
+    <div id="camera" data-layout-ignore>
+      <div id="header">
+        <div id="badge">प्र. 131 · एशियन पैरा गेम्स 2026</div>
+        <h1 id="title">स्वर्ण पदक विजेता व स्पर्धा मिलान</h1>
+      </div>
+
+      <div id="board" data-layout-ignore>
+        <div id="head-left" class="col-head">कॉलम–I (विजेता)</div>
+        <div id="head-right" class="col-head">कॉलम–II (स्पर्धा)</div>
+
+        <!-- Left column cards (centers y: 149, 359, 569, 779 at x=370) -->
+        <div id="card-a" class="match-card left-card row-1">
+          <div id="tag-a" class="tag">A</div>
+          <div class="card-text">मोना अग्रवाल</div>
+        </div>
+        <div id="card-b" class="match-card left-card row-2">
+          <div id="tag-b" class="tag">B</div>
+          <div class="card-text">शीतल देवी</div>
+        </div>
+        <div id="card-c" class="match-card left-card row-3">
+          <div id="tag-c" class="tag">C</div>
+          <div class="card-text">प्रणव सूरमा</div>
+        </div>
+        <div id="card-d" class="match-card left-card row-4">
+          <div id="tag-d" class="tag">D</div>
+          <div class="card-text">निषाद कुमार</div>
+        </div>
+
+        <!-- Right column cards (centers y: 149, 359, 569, 779 at x=506) -->
+        <div id="card-1" class="match-card right-card row-1">
+          <div id="tag-1" class="tag">i</div>
+          <div class="card-text">महिला व्यक्तिगत कंपाउंड</div>
+        </div>
+        <div id="card-2" class="match-card right-card row-2">
+          <div id="tag-2" class="tag">ii</div>
+          <div class="card-text">10m एयर राइफल स्टैंडिंग SH1</div>
+        </div>
+        <div id="card-3" class="match-card right-card row-3">
+          <div id="tag-3" class="tag">iii</div>
+          <div class="card-text">पुरुष लंबी कूद T47</div>
+        </div>
+        <div id="card-4" class="match-card right-card row-4">
+          <div id="tag-4" class="tag">iv</div>
+          <div class="card-text">पुरुष क्लब थ्रो F51</div>
+        </div>
+
+        <!-- Smooth SVG matching curves -->
+        <svg id="connectors" viewBox="0 0 936 980" fill="none" data-layout-ignore>
+          <!-- A(370,149) -> ii(506,359) -->
+          <path id="line-a" class="conn-line" pathLength="100" d="M 370 149 C 438 149, 438 359, 506 359" stroke="#0284c7" stroke-width="6" stroke-linecap="round" />
+          <!-- B(370,359) -> i(506,149) -->
+          <path id="line-b" class="conn-line" pathLength="100" d="M 370 359 C 438 359, 438 149, 506 149" stroke="#4f46e5" stroke-width="6" stroke-linecap="round" />
+          <!-- C(370,569) -> iv(506,779) -->
+          <path id="line-c" class="conn-line" pathLength="100" d="M 370 569 C 438 569, 438 779, 506 779" stroke="#d97706" stroke-width="6" stroke-linecap="round" />
+          <!-- D(370,779) -> iii(506,569) -->
+          <path id="line-d" class="conn-line" pathLength="100" d="M 370 779 C 438 779, 438 569, 506 569" stroke="#0d9488" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div id="answer-panel">
+        <div id="pills-row">
+          <div id="pill-a" class="pair-pill">(A)-(ii)</div>
+          <div id="pill-b" class="pair-pill">(B)-(i)</div>
+          <div id="pill-c" class="pair-pill">(C)-(iv)</div>
+          <div id="pill-d" class="pair-pill">(D)-(iii)</div>
+        </div>
+        <div id="final-box">✓ सही उत्तर: विकल्प (2)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Ambient smooth white-canvas motion across 0..20s
+    tl.fromTo(
+      "#orb-sky",
+      { x: -30, y: -20, scale: 0.95 },
+      { x: 55, y: 45, scale: 1.08, duration: 20, ease: "sine.inOut" },
+      0,
+    )
+      .fromTo(
+        "#orb-gold",
+        { x: 25, y: 30, scale: 1.05 },
+        { x: -50, y: -40, scale: 0.93, duration: 20, ease: "sine.inOut" },
+        0,
+      )
+      .fromTo(
+        "#camera",
+        { scale: 0.99 },
+        { scale: 1.01, duration: 19.6, ease: "sine.inOut" },
+        0,
+      )
+      // Frame 0 hook + smooth entrance
+      .fromTo(
+        "#badge",
+        { y: 10, opacity: 0.92 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        0,
+      )
+      // Pair 1: (A) मोना अग्रवाल -> (ii) 10m एयर राइफल SH1 (t = 3.2s)
+      .to("#card-a", { borderColor: "#0284c7", backgroundColor: "#f0f9ff", scale: 1.02, duration: 0.4, ease: "power2.out" }, 3.1)
+      .to("#tag-a", { backgroundColor: "#0284c7", color: "#ffffff", duration: 0.35 }, 3.1)
+      .to("#line-a", { strokeDashoffset: 0, autoRound: false, duration: 0.75, ease: "power2.inOut" }, 3.4)
+      .to("#card-2", { borderColor: "#0284c7", backgroundColor: "#f0f9ff", scale: 1.02, duration: 0.4, ease: "power2.out" }, 3.85)
+      .to("#tag-2", { backgroundColor: "#0284c7", color: "#ffffff", duration: 0.35 }, 3.85)
+      .fromTo("#pill-a", { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 4.2)
+      .to(["#card-a", "#card-2"], { scale: 1, duration: 0.35 }, 5.6)
+
+      // Pair 2: (B) शीतल देवी -> (i) महिला व्यक्तिगत कंपाउंड (t = 6.3s)
+      .to("#card-b", { borderColor: "#4f46e5", backgroundColor: "#eef2ff", scale: 1.02, duration: 0.4, ease: "power2.out" }, 6.2)
+      .to("#tag-b", { backgroundColor: "#4f46e5", color: "#ffffff", duration: 0.35 }, 6.2)
+      .to("#line-b", { strokeDashoffset: 0, autoRound: false, duration: 0.75, ease: "power2.inOut" }, 6.5)
+      .to("#card-1", { borderColor: "#4f46e5", backgroundColor: "#eef2ff", scale: 1.02, duration: 0.4, ease: "power2.out" }, 6.95)
+      .to("#tag-1", { backgroundColor: "#4f46e5", color: "#ffffff", duration: 0.35 }, 6.95)
+      .fromTo("#pill-b", { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 7.3)
+      .to(["#card-b", "#card-1"], { scale: 1, duration: 0.35 }, 8.7)
+
+      // Pair 3: (C) प्रणव सूरमा -> (iv) पुरुष क्लब थ्रो F51 (t = 9.4s)
+      .to("#card-c", { borderColor: "#d97706", backgroundColor: "#fffbeb", scale: 1.02, duration: 0.4, ease: "power2.out" }, 9.3)
+      .to("#tag-c", { backgroundColor: "#d97706", color: "#ffffff", duration: 0.35 }, 9.3)
+      .to("#line-c", { strokeDashoffset: 0, autoRound: false, duration: 0.75, ease: "power2.inOut" }, 9.6)
+      .to("#card-4", { borderColor: "#d97706", backgroundColor: "#fffbeb", scale: 1.02, duration: 0.4, ease: "power2.out" }, 10.05)
+      .to("#tag-4", { backgroundColor: "#d97706", color: "#ffffff", duration: 0.35 }, 10.05)
+      .fromTo("#pill-c", { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 10.4)
+      .to(["#card-c", "#card-4"], { scale: 1, duration: 0.35 }, 11.8)
+
+      // Pair 4: (D) निषाद कुमार -> (iii) पुरुष लंबी कूद T47 (t = 12.5s)
+      .to("#card-d", { borderColor: "#0d9488", backgroundColor: "#f0fdfa", scale: 1.02, duration: 0.4, ease: "power2.out" }, 12.4)
+      .to("#tag-d", { backgroundColor: "#0d9488", color: "#ffffff", duration: 0.35 }, 12.4)
+      .to("#line-d", { strokeDashoffset: 0, autoRound: false, duration: 0.75, ease: "power2.inOut" }, 12.7)
+      .to("#card-3", { borderColor: "#0d9488", backgroundColor: "#f0fdfa", scale: 1.02, duration: 0.4, ease: "power2.out" }, 13.15)
+      .to("#tag-3", { backgroundColor: "#0d9488", color: "#ffffff", duration: 0.35 }, 13.15)
+      .fromTo("#pill-d", { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 13.5)
+      .to(["#card-d", "#card-3"], { scale: 1, duration: 0.35 }, 14.9)
+
+      // Final verified answer box
+      .fromTo(
+        "#final-box",
+        { opacity: 0, y: 20, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)" },
+        15.6,
+      );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main-scene"] = tl;
+  </script>
+</template>
