@@ -6,3 +6,4 @@ renders/
 *.mov
 *.gif
 .DS_Store
+projects/*/assets/voiceover.wav

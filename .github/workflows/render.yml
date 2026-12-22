@@ -183,6 +183,14 @@ jobs:
           mkdir -p renders
           IFS=',' read -ra TARGET_LIST <<< "$TARGETS"
           for target in "${TARGET_LIST[@]}"; do
+            if [ -f "projects/$target/assets/voiceover.txt" ]; then
+              echo "=== Generating Kokoro TTS voiceover for projects/$target ==="
+              pnpm exec hyperframes tts \
+                --text-file "projects/$target/assets/voiceover.txt" \
+                --voice am_adam \
+                --speed 1.08 \
+                --output "projects/$target/assets/voiceover.wav"
+            fi
             echo "=== Checking projects/$target ==="
             pnpm exec hyperframes check --json "projects/$target"
             echo "=== Rendering projects/$target ==="
