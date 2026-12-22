@@ -4,13 +4,13 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #050812;
+      background: #ffffff;
       font-family: "Inter", sans-serif;
     }
     #bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 42%, #0f1b38 0%, #070b18 58%, #04060d 100%);
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8fafc 66%, #f1f5f9 100%);
     }
     #orb-blue {
       position: absolute;
@@ -19,7 +19,7 @@
       width: 720px;
       height: 720px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 70%);
     }
     #orb-amber {
       position: absolute;
@@ -28,14 +28,14 @@
       width: 780px;
       height: 780px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0) 70%);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0) 70%);
     }
     #grid-bg {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
       background-size: 82px 82px;
     }
     #camera {
@@ -58,9 +58,9 @@
       align-items: center;
       padding: 12px 24px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 2px solid rgba(56, 189, 248, 0.55);
-      color: #7dd3fc;
+      background: rgba(2, 132, 199, 0.08);
+      border: 2px solid rgba(2, 132, 199, 0.35);
+      color: #0369a1;
       font-family: "Space Mono", monospace;
       font-size: 28px;
       font-weight: 700;
@@ -71,7 +71,7 @@
       line-height: 1.08;
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: #ffffff;
+      color: #0f172a;
     }
     #geo-svg {
       position: absolute;
@@ -91,8 +91,9 @@
       width: 888px;
       padding: 30px 36px;
       border-radius: 28px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 2px solid rgba(148, 163, 184, 0.24);
+      background: rgba(248, 250, 252, 0.94);
+      border: 2px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -101,36 +102,35 @@
       font-family: "Space Mono", monospace;
       font-size: 46px;
       font-weight: 700;
-      color: #cbd5e1;
+      color: #334155;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 16px;
     }
     #term-a {
-      color: #38bdf8;
+      color: #0284c7;
       opacity: 0;
     }
     #term-b {
-      color: #818cf8;
+      color: #4f46e5;
       opacity: 0;
     }
     #term-sum {
-      color: #fbbf24;
+      color: #d97706;
       opacity: 0;
     }
     #answer-row {
       font-family: "Space Mono", monospace;
       font-size: 64px;
       font-weight: 700;
-      color: #34d399;
-      text-shadow: 0 8px 30px rgba(52, 211, 153, 0.35);
+      color: #059669;
       opacity: 0;
     }
     #rule-line {
       font-family: "Space Mono", monospace;
       font-size: 30px;
-      color: #94a3b8;
+      color: #475569;
       opacity: 0;
     }
   </style>
@@ -156,62 +156,62 @@
       <svg id="geo-svg" viewBox="0 0 1080 1920" fill="none" data-layout-ignore>
         <!-- Square a^2 (3x3) -->
         <g id="sq-a-group" style="transform-origin: 376px 897px; opacity: 0;">
-          <rect x="130" y="774" width="246" height="246" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="4" />
-          <line x1="212" y1="774" x2="212" y2="1020" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
-          <line x1="294" y1="774" x2="294" y2="1020" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
-          <line x1="130" y1="856" x2="376" y2="856" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
-          <line x1="130" y1="938" x2="376" y2="938" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
-          <text x="253" y="918" fill="#bae6fd" font-family="Space Mono, monospace" font-size="68" font-weight="700" text-anchor="middle">9</text>
+          <rect x="130" y="774" width="246" height="246" fill="rgba(14, 165, 233, 0.14)" stroke="#0284c7" stroke-width="4" />
+          <line x1="212" y1="774" x2="212" y2="1020" stroke="rgba(2, 132, 199, 0.22)" stroke-width="2" />
+          <line x1="294" y1="774" x2="294" y2="1020" stroke="rgba(2, 132, 199, 0.22)" stroke-width="2" />
+          <line x1="130" y1="856" x2="376" y2="856" stroke="rgba(2, 132, 199, 0.22)" stroke-width="2" />
+          <line x1="130" y1="938" x2="376" y2="938" stroke="rgba(2, 132, 199, 0.22)" stroke-width="2" />
+          <text x="253" y="918" fill="#0369a1" font-family="Space Mono, monospace" font-size="68" font-weight="700" text-anchor="middle">9</text>
         </g>
 
         <!-- Square b^2 (4x4) -->
         <g id="sq-b-group" style="transform-origin: 540px 1020px; opacity: 0;">
-          <rect x="376" y="1020" width="328" height="328" fill="rgba(129, 140, 248, 0.22)" stroke="#818cf8" stroke-width="4" />
-          <line x1="458" y1="1020" x2="458" y2="1348" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
-          <line x1="540" y1="1020" x2="540" y2="1348" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
-          <line x1="622" y1="1020" x2="622" y2="1348" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
-          <line x1="376" y1="1102" x2="704" y2="1102" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
-          <line x1="376" y1="1184" x2="704" y2="1184" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
-          <line x1="376" y1="1266" x2="704" y2="1266" stroke="rgba(199, 210, 254, 0.24)" stroke-width="2" />
-          <text x="540" y="1210" fill="#e0e7ff" font-family="Space Mono, monospace" font-size="76" font-weight="700" text-anchor="middle">16</text>
+          <rect x="376" y="1020" width="328" height="328" fill="rgba(99, 102, 241, 0.14)" stroke="#4f46e5" stroke-width="4" />
+          <line x1="458" y1="1020" x2="458" y2="1348" stroke="rgba(79, 70, 229, 0.22)" stroke-width="2" />
+          <line x1="540" y1="1020" x2="540" y2="1348" stroke="rgba(79, 70, 229, 0.22)" stroke-width="2" />
+          <line x1="622" y1="1020" x2="622" y2="1348" stroke="rgba(79, 70, 229, 0.22)" stroke-width="2" />
+          <line x1="376" y1="1102" x2="704" y2="1102" stroke="rgba(79, 70, 229, 0.22)" stroke-width="2" />
+          <line x1="376" y1="1184" x2="704" y2="1184" stroke="rgba(79, 70, 229, 0.22)" stroke-width="2" />
+          <line x1="376" y1="1266" x2="704" y2="1266" stroke="rgba(79, 70, 229, 0.22)" stroke-width="2" />
+          <text x="540" y="1210" fill="#4338ca" font-family="Space Mono, monospace" font-size="76" font-weight="700" text-anchor="middle">16</text>
         </g>
 
         <!-- Square c^2 (5x5 rotated along AB) -->
         <g id="sq-c-group" style="transform-origin: 540px 897px; opacity: 0;">
-          <polygon points="376,774 704,1020 950,692 622,446" fill="rgba(251, 191, 36, 0.22)" stroke="#fbbf24" stroke-width="4" />
+          <polygon points="376,774 704,1020 950,692 622,446" fill="rgba(245, 158, 11, 0.15)" stroke="#d97706" stroke-width="4" />
           <!-- 5x5 grid lines along AB and AA' -->
-          <line x1="441.6" y1="823.2" x2="687.6" y2="495.2" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="507.2" y1="872.4" x2="753.2" y2="544.4" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="572.8" y1="921.6" x2="818.8" y2="593.6" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="638.4" y1="970.8" x2="884.4" y2="642.8" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="425.2" y1="708.4" x2="753.2" y2="954.4" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="474.4" y1="642.8" x2="802.4" y2="888.8" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="523.6" y1="577.2" x2="851.6" y2="823.2" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <line x1="572.8" y1="511.6" x2="900.8" y2="757.6" stroke="rgba(253, 230, 138, 0.22)" stroke-width="2" />
-          <text x="663" y="758" fill="#fef3c7" font-family="Space Mono, monospace" font-size="84" font-weight="700" text-anchor="middle">25</text>
+          <line x1="441.6" y1="823.2" x2="687.6" y2="495.2" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="507.2" y1="872.4" x2="753.2" y2="544.4" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="572.8" y1="921.6" x2="818.8" y2="593.6" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="638.4" y1="970.8" x2="884.4" y2="642.8" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="425.2" y1="708.4" x2="753.2" y2="954.4" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="474.4" y1="642.8" x2="802.4" y2="888.8" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="523.6" y1="577.2" x2="851.6" y2="823.2" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <line x1="572.8" y1="511.6" x2="900.8" y2="757.6" stroke="rgba(217, 119, 6, 0.22)" stroke-width="2" />
+          <text x="663" y="758" fill="#b45309" font-family="Space Mono, monospace" font-size="84" font-weight="700" text-anchor="middle">25</text>
         </g>
 
         <!-- Base ghost triangle visible at frame 0 -->
-        <polygon points="376,774 376,1020 704,1020" fill="rgba(248, 250, 252, 0.06)" stroke="rgba(248, 250, 252, 0.24)" stroke-width="4" stroke-linejoin="round" />
+        <polygon points="376,774 376,1020 704,1020" fill="rgba(15, 23, 42, 0.03)" stroke="rgba(15, 23, 42, 0.16)" stroke-width="4" stroke-linejoin="round" />
 
         <!-- Right angle marker at C(376,1020) -->
-        <polyline points="376,976 420,976 420,1020" stroke="#94a3b8" stroke-width="4" fill="none" />
+        <polyline points="376,976 420,976 420,1020" stroke="#64748b" stroke-width="4" fill="none" />
 
         <!-- Smooth draw-on triangle edges -->
-        <line id="edge-a" class="draw-line" pathLength="100" x1="376" y1="1020" x2="376" y2="774" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
-        <line id="edge-b" class="draw-line" pathLength="100" x1="376" y1="1020" x2="704" y2="1020" stroke="#818cf8" stroke-width="7" stroke-linecap="round" />
-        <line id="edge-c" class="draw-line" pathLength="100" x1="376" y1="774" x2="704" y2="1020" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" />
+        <line id="edge-a" class="draw-line" pathLength="100" x1="376" y1="1020" x2="376" y2="774" stroke="#0284c7" stroke-width="7" stroke-linecap="round" />
+        <line id="edge-b" class="draw-line" pathLength="100" x1="376" y1="1020" x2="704" y2="1020" stroke="#4f46e5" stroke-width="7" stroke-linecap="round" />
+        <line id="edge-c" class="draw-line" pathLength="100" x1="376" y1="774" x2="704" y2="1020" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
 
         <!-- Vertex nodes -->
-        <circle cx="376" cy="774" r="9" fill="#ffffff" />
-        <circle cx="376" cy="1020" r="9" fill="#ffffff" />
-        <circle cx="704" cy="1020" r="9" fill="#ffffff" />
+        <circle cx="376" cy="774" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="3" />
+        <circle cx="376" cy="1020" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="3" />
+        <circle cx="704" cy="1020" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="3" />
 
         <!-- Crisp side labels (no overlap with 9, 16, 25) -->
-        <text id="lbl-a" x="402" y="914" fill="#7dd3fc" font-family="Space Mono, monospace" font-size="40" font-weight="700" text-anchor="start" style="opacity: 0;">a=3</text>
-        <text id="lbl-b" x="540" y="1000" fill="#c7d2fe" font-family="Space Mono, monospace" font-size="40" font-weight="700" text-anchor="middle" style="opacity: 0;">b=4</text>
-        <text id="lbl-c-q" x="556" y="886" fill="#fde68a" font-family="Space Mono, monospace" font-size="44" font-weight="700" text-anchor="start" style="opacity: 0;">c=?</text>
-        <text id="lbl-c-5" x="556" y="886" fill="#34d399" font-family="Space Mono, monospace" font-size="52" font-weight="700" text-anchor="start" style="opacity: 0;">c=5</text>
+        <text id="lbl-a" x="402" y="914" fill="#0369a1" font-family="Space Mono, monospace" font-size="40" font-weight="700" text-anchor="start" style="opacity: 0;">a=3</text>
+        <text id="lbl-b" x="540" y="1000" fill="#4338ca" font-family="Space Mono, monospace" font-size="40" font-weight="700" text-anchor="middle" style="opacity: 0;">b=4</text>
+        <text id="lbl-c-q" x="556" y="886" fill="#b45309" font-family="Space Mono, monospace" font-size="44" font-weight="700" text-anchor="start" style="opacity: 0;">c=?</text>
+        <text id="lbl-c-5" x="556" y="886" fill="#047857" font-family="Space Mono, monospace" font-size="52" font-weight="700" text-anchor="start" style="opacity: 0;">c=5</text>
       </svg>
 
       <div id="steps-wrap">
@@ -335,7 +335,7 @@
       )
       .to(
         "#edge-c",
-        { stroke: "#34d399", duration: 0.55, ease: "power2.out" },
+        { stroke: "#059669", duration: 0.55, ease: "power2.out" },
         7.55,
       )
       .fromTo(
