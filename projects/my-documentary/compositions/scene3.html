@@ -1,0 +1,158 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSansDevanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #17120c;
+      color: #f7ebd2;
+      font-family: "NotoSansDevanagari", sans-serif;
+      overflow: hidden;
+    }
+    .s3-header {
+      position: absolute;
+      left: 192px;
+      top: 108px;
+      padding: 10px 26px;
+      background: #2b2116;
+      border: 2px solid #e69d35;
+      border-radius: 8px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+    .s3-map {
+      position: absolute;
+      left: 192px;
+      top: 196px;
+      width: 1536px;
+      height: 620px;
+      background: #221a11;
+      border: 3px solid #6b5335;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .s3-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .s3-card {
+      position: absolute;
+      left: 230px;
+      top: 236px;
+      width: 470px;
+      padding: 24px 28px;
+      background: rgba(20, 15, 10, 0.92);
+      border-left: 6px solid #ff6b57;
+      border-radius: 10px;
+    }
+    .s3-card-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ff6b57;
+      margin-bottom: 10px;
+    }
+    .s3-card-body {
+      font-size: 24px;
+      line-height: 1.45;
+      color: #f5e6ca;
+    }
+    .s3-cut-badge {
+      position: absolute;
+      right: 250px;
+      top: 560px;
+      padding: 14px 24px;
+      background: #401815;
+      border: 2px solid #ff6b57;
+      border-radius: 10px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffd8d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3" data-width="1920" data-height="1080">
+    <div id="s3-header" class="clip s3-header" data-start="0.2" data-duration="12.6">
+      रणनीति बदलाव • अरावली गुरिल्ला युद्ध (1576–1581)
+    </div>
+
+    <div class="s3-map">
+      <svg width="1536" height="620" viewBox="0 0 1536 620">
+        <!-- Aravalli hill contours -->
+        <path d="M 120 480 Q 320 280 560 360 T 980 240 T 1360 180" fill="none" stroke="#8d6e46" stroke-width="4" />
+        <path d="M 180 540 Q 420 350 660 420 T 1120 300 T 1420 250" fill="none" stroke="#6b5335" stroke-width="3" />
+        <!-- Mughal supply line -->
+        <path
+          id="s3-supply"
+          class="s3-draw"
+          pathLength="100"
+          d="M 1420 480 L 680 480"
+          fill="none"
+          stroke="#7ec8ff"
+          stroke-width="7"
+          stroke-dasharray="14 10"
+        />
+        <!-- Guerrilla ambush arrows from hills -->
+        <path
+          id="s3-ambush-1"
+          class="s3-draw"
+          pathLength="100"
+          d="M 880 240 Q 860 360 920 465"
+          fill="none"
+          stroke="#ff6b57"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <path
+          id="s3-ambush-2"
+          class="s3-draw"
+          pathLength="100"
+          d="M 1120 190 Q 1100 330 1160 465"
+          fill="none"
+          stroke="#ffd166"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <!-- Supply cut X -->
+        <g id="s3-cut-x" opacity="0">
+          <circle cx="920" cy="480" r="28" fill="#9e2a22" stroke="#ffd166" stroke-width="3" />
+          <path d="M 908 468 L 932 492 M 932 468 L 908 492" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <text x="1280" y="535" fill="#7ec8ff" font-size="24" font-weight="700" font-family="NotoSansDevanagari">
+          मुगल सप्लाई लाइन
+        </text>
+        <text x="860" y="185" fill="#ffd166" font-size="26" font-weight="800" font-family="NotoSansDevanagari">
+          अरावली पहाड़ियाँ (प्रताप बेस)
+        </text>
+      </svg>
+    </div>
+
+    <div id="s3-card" class="clip s3-card" data-start="1.0" data-duration="11.8">
+      <div class="s3-card-title">आत्मसमर्पण नहीं, रणनीति!</div>
+      <div class="s3-card-body">
+        अरावली की पहाड़ियों से अचानक हमले कर मुगलों की रसद और सप्लाई लाइन काट दी गई।
+      </div>
+    </div>
+
+    <div id="s3-cut-badge" class="clip s3-cut-badge" data-start="5.5" data-duration="7.3">
+      सप्लाई लाइन ध्वस्त • मुगल सेना अलग-थलग
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-header", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+    tl.fromTo("#s3-card", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 1.0);
+    tl.to("#s3-supply", { strokeDashoffset: 0, autoRound: false, duration: 1.4 }, 2.0);
+    tl.to("#s3-ambush-1", { strokeDashoffset: 0, autoRound: false, duration: 1.2, ease: "power2.out" }, 3.6);
+    tl.to("#s3-ambush-2", { strokeDashoffset: 0, autoRound: false, duration: 1.2, ease: "power2.out" }, 4.2);
+    tl.fromTo("#s3-cut-x", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.0);
+    tl.fromTo("#s3-cut-badge", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 5.5);
+    window.__timelines["scene3"] = tl;
+  </script>
+</template>

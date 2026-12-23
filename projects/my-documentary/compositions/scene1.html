@@ -1,0 +1,183 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSansDevanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #2b2014 0%, #140f0a 100%);
+      color: #f7ebd2;
+      font-family: "NotoSansDevanagari", sans-serif;
+      overflow: hidden;
+    }
+    .s1-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+    }
+    .s1-safe {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 108px;
+      bottom: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+    .s1-tag {
+      display: inline-block;
+      padding: 10px 26px;
+      border: 2px solid #e69d35;
+      background: rgba(230, 157, 53, 0.14);
+      color: #ffd166;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-radius: 6px;
+    }
+    .s1-title {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #fff3db;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+    }
+    .s1-accent {
+      color: #ff6b57;
+    }
+    .s1-timeline-box {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-top: 16px;
+      padding: 22px 44px;
+      background: rgba(22, 17, 11, 0.85);
+      border: 2px solid #6b5335;
+      border-radius: 12px;
+    }
+    .s1-year {
+      font-size: 46px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+    .s1-year-sub {
+      font-size: 22px;
+      color: #e5d5b7;
+      margin-top: 4px;
+    }
+    .s1-arrow-line {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .s1-stamp {
+      position: absolute;
+      right: 220px;
+      top: 130px;
+      padding: 12px 24px;
+      border: 4px solid #ff6b57;
+      color: #ff6b57;
+      font-size: 28px;
+      font-weight: 800;
+      border-radius: 8px;
+      background: rgba(22, 17, 11, 0.88);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1920" data-height="1080">
+    <svg class="s1-grid" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <defs>
+        <pattern id="s1GridPat" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#c8a878" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#s1GridPat)" />
+      <path
+        d="M 140 820 Q 480 620 840 700 T 1560 440 T 1820 260"
+        fill="none"
+        stroke="#e69d35"
+        stroke-width="3"
+        stroke-dasharray="10 10"
+      />
+      <path
+        d="M 220 240 Q 600 320 960 220 T 1680 340"
+        fill="none"
+        stroke="#8d6e46"
+        stroke-width="2"
+      />
+    </svg>
+
+    <div id="s1-stamp" class="clip s1-stamp" data-start="3.2" data-duration="5.7">
+      अधूरा इतिहास • CASE STUDY
+    </div>
+
+    <div class="s1-safe">
+      <div id="s1-tag" class="clip s1-tag" data-start="0.2" data-duration="8.7">
+        TACTICAL HISTORY • मेवाड़ 1576–1585
+      </div>
+      <h1 id="s1-title" class="clip s1-title" data-start="0.6" data-duration="8.3">
+        महाराणा प्रताप का <span class="s1-accent">वो सच</span><br />जो आपसे छुपाया गया
+      </h1>
+      <div id="s1-timeline" class="clip s1-timeline-box" data-start="2.0" data-duration="6.9">
+        <div>
+          <div class="s1-year">1576</div>
+          <div class="s1-year-sub">हल्दीघाटी</div>
+        </div>
+        <svg width="240" height="40" viewBox="0 0 240 40">
+          <path
+            id="s1-arrow"
+            class="s1-arrow-line"
+            pathLength="100"
+            d="M 10 20 L 220 20 M 204 10 L 224 20 L 204 30"
+            fill="none"
+            stroke="#ff6b57"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div>
+          <div class="s1-year" style="color: #ff6b57;">1582</div>
+          <div class="s1-year-sub">दिवेर महायुद्ध (असली जीत)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s1-tag",
+      { opacity: 0, y: -20 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      0.2,
+    );
+    tl.fromTo(
+      "#s1-title",
+      { opacity: 0, y: 30, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power3.out" },
+      0.6,
+    );
+    tl.fromTo(
+      "#s1-timeline",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+      2.0,
+    );
+    tl.to("#s1-arrow", { strokeDashoffset: 0, autoRound: false, duration: 1.2, ease: "power2.inOut" }, 2.4);
+    tl.fromTo(
+      "#s1-stamp",
+      { opacity: 0, scale: 1.4, rotation: -12 },
+      { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(1.7)" },
+      3.2,
+    );
+    window.__timelines["scene1"] = tl;
+  </script>
+</template>

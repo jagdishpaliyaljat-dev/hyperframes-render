@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSansDevanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "NotoSansDevanagari", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 220px;
+      right: 220px;
+      bottom: 112px;
+      display: flex;
+      justify-content: center;
+    }
+    .cap-box {
+      padding: 14px 32px;
+      background: rgba(15, 11, 7, 0.9);
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      border-radius: 12px;
+      color: #fff6e3;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-1" class="clip cap-wrap" data-start="0.4" data-duration="8.4">
+      <div class="cap-box">किताबों में पढ़ाया गया कि 1576 में हल्दीघाटी के बाद सब खत्म हो गया... पर सच आपसे छुपाया गया!</div>
+    </div>
+    <div id="cap-2" class="clip cap-wrap" data-start="9.0" data-duration="12.8">
+      <div class="cap-box">80,000 मुगल सेना बनाम 20,000 मेवाड़ सैनिक — पर संकरे दर्रे ने मुगल तोपखाने को बेकार कर दिया।</div>
+    </div>
+    <div id="cap-3" class="clip cap-wrap" data-start="22.0" data-duration="12.8">
+      <div class="cap-box">प्रताप ने आत्मसमर्पण नहीं किया — अरावली से गुरिल्ला युद्ध कर मुगल सप्लाई लाइन काट दी।</div>
+    </div>
+    <div id="cap-4" class="clip cap-wrap" data-start="35.0" data-duration="13.8">
+      <div class="cap-box">1582 दिवेर के युद्ध में प्रताप और अमर सिंह ने सुल्तान खान को हराकर 36 मुगल चौकियाँ वापस जीतीं।</div>
+    </div>
+    <div id="cap-5" class="clip cap-wrap" data-start="49.0" data-duration="10.6">
+      <div class="cap-box">1585 तक पूरा मेवाड़ आज़ाद था — संख्या नहीं, भूगोल और रणनीति युद्ध जिताती है!</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

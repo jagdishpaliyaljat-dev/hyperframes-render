@@ -1,0 +1,180 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSansDevanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #1a130c;
+      color: #f7ebd2;
+      font-family: "NotoSansDevanagari", sans-serif;
+      overflow: hidden;
+    }
+    .s4-header {
+      position: absolute;
+      left: 192px;
+      top: 108px;
+      padding: 10px 26px;
+      background: #3d1815;
+      border: 2px solid #ff6b57;
+      border-radius: 8px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffd8d3;
+    }
+    .s4-map {
+      position: absolute;
+      left: 192px;
+      top: 196px;
+      width: 980px;
+      height: 620px;
+      background: #231a11;
+      border: 3px solid #6b5335;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .s4-stat-panel {
+      position: absolute;
+      right: 192px;
+      top: 196px;
+      width: 520px;
+      height: 620px;
+      background: #221910;
+      border: 3px solid #e69d35;
+      border-radius: 16px;
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s4-stat-label {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffd166;
+    }
+    .s4-counter {
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ff6b57;
+    }
+    .s4-stat-sub {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #f7ebd2;
+    }
+    .s4-commander {
+      padding: 16px 20px;
+      background: #322417;
+      border-left: 5px solid #ffd166;
+      border-radius: 8px;
+      font-size: 22px;
+      color: #f5e6ca;
+    }
+    .s4-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-width="1920" data-height="1080">
+    <div id="s4-header" class="clip s4-header" data-start="0.2" data-duration="13.6">
+      1582 • दिवेर का महायुद्ध (Battle of Dewair) — छुपाया गया सच
+    </div>
+
+    <div class="s4-map">
+      <svg width="980" height="620" viewBox="0 0 980 620">
+        <!-- Dewair central fort -->
+        <rect x="420" y="250" width="140" height="120" rx="12" fill="#1d3e5e" stroke="#7ec8ff" stroke-width="4" />
+        <text x="490" y="305" text-anchor="middle" fill="#eef7ff" font-size="24" font-weight="800" font-family="NotoSansDevanagari">
+          दिवेर चौकी
+        </text>
+        <text x="490" y="338" text-anchor="middle" fill="#a8d5ff" font-size="18" font-weight="600" font-family="NotoSansDevanagari">
+          सुल्तान खान
+        </text>
+
+        <!-- Pratap encirclement -->
+        <path
+          id="s4-p1"
+          class="s4-draw"
+          pathLength="100"
+          d="M 140 160 Q 280 200 410 280"
+          fill="none"
+          stroke="#ff6b57"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <!-- Amar Singh encirclement -->
+        <path
+          id="s4-p2"
+          class="s4-draw"
+          pathLength="100"
+          d="M 140 460 Q 280 420 410 340"
+          fill="none"
+          stroke="#ffd166"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <!-- Northern flanking -->
+        <path
+          id="s4-p3"
+          class="s4-draw"
+          pathLength="100"
+          d="M 820 150 Q 680 180 570 270"
+          fill="none"
+          stroke="#ff6b57"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+
+        <text x="145" y="135" fill="#ff6b57" font-size="24" font-weight="800" font-family="NotoSansDevanagari">
+          महाराणा प्रताप
+        </text>
+        <text x="145" y="505" fill="#ffd166" font-size="24" font-weight="800" font-family="NotoSansDevanagari">
+          कुंवर अमर सिंह
+        </text>
+      </svg>
+    </div>
+
+    <div id="s4-panel" class="clip s4-stat-panel" data-start="1.0" data-duration="12.8">
+      <div class="s4-stat-label">विजय के बाद मुक्त क्षेत्र</div>
+      <div id="s4-count" class="s4-counter">0</div>
+      <div class="s4-stat-sub">मुगल सैन्य चौकियाँ<br />वापस जीती गईं!</div>
+      <div id="s4-cmd" class="clip s4-commander" data-start="4.0" data-duration="9.8">
+        अमर सिंह ने मुगल कमांडर सुल्तान खान को युद्ध में परास्त किया।
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const counterObj = { val: 0 };
+    const countEl = document.getElementById("s4-count");
+    tl.fromTo("#s4-header", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+    tl.fromTo("#s4-panel", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.55 }, 1.0);
+    tl.to("#s4-p1", { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.out" }, 2.2);
+    tl.to("#s4-p2", { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.out" }, 2.5);
+    tl.to("#s4-p3", { strokeDashoffset: 0, autoRound: false, duration: 1.4, ease: "power2.out" }, 3.0);
+    tl.fromTo("#s4-cmd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 4.0);
+    tl.fromTo(
+      counterObj,
+      { val: 0 },
+      {
+        val: 36,
+        duration: 2.4,
+        ease: "power2.out",
+        onUpdate: () => {
+          if (countEl) countEl.textContent = Math.round(counterObj.val).toString();
+        },
+      },
+      6.0,
+    );
+    window.__timelines["scene4"] = tl;
+  </script>
+</template>

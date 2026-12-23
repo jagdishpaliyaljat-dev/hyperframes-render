@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSansDevanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #2b1f13 0%, #140f0a 100%);
+      color: #f7ebd2;
+      font-family: "NotoSansDevanagari", sans-serif;
+      overflow: hidden;
+    }
+    .s5-safe {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 108px;
+      bottom: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+    .s5-year {
+      padding: 10px 28px;
+      background: rgba(255, 209, 102, 0.14);
+      border: 2px solid #ffd166;
+      border-radius: 8px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+    .s5-headline {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: #fff3db;
+    }
+    .s5-highlight {
+      color: #ffd166;
+    }
+    .s5-takeaway {
+      padding: 26px 44px;
+      background: #2b1c12;
+      border: 3px solid #ff6b57;
+      border-radius: 14px;
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffd8d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5" data-width="1920" data-height="1080">
+    <div class="s5-safe">
+      <div id="s5-year" class="clip s5-year" data-start="0.2" data-duration="10.6">
+        1585 • CASE STUDY निष्कर्ष
+      </div>
+      <h2 id="s5-headline" class="clip s5-headline" data-start="0.8" data-duration="10.0">
+        लगभग <span class="s5-highlight">पूरा मेवाड़</span> फिर से आज़ाद था!
+      </h2>
+      <div id="s5-takeaway" class="clip s5-takeaway" data-start="3.0" data-duration="7.8">
+        सबक: संख्या नहीं, भूगोल और रणनीति युद्ध जिताती है!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-year", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+    tl.fromTo("#s5-headline", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6 }, 0.8);
+    tl.fromTo("#s5-takeaway", { opacity: 0, y: 20, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 3.0);
+    window.__timelines["scene5"] = tl;
+  </script>
+</template>

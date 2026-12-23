@@ -1,0 +1,179 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoSansDevanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #1b150e;
+      color: #f7ebd2;
+      font-family: "NotoSansDevanagari", sans-serif;
+      overflow: hidden;
+    }
+    .s2-header {
+      position: absolute;
+      left: 192px;
+      top: 108px;
+      right: 192px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s2-badge {
+      padding: 10px 24px;
+      background: #2b2116;
+      border: 2px solid #e69d35;
+      border-radius: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffd166;
+    }
+    .s2-ratio {
+      padding: 10px 24px;
+      background: #3a1916;
+      border: 2px solid #ff6b57;
+      border-radius: 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffd8d3;
+    }
+    .s2-map {
+      position: absolute;
+      left: 192px;
+      top: 200px;
+      width: 1536px;
+      height: 620px;
+      background: #241b12;
+      border: 3px solid #6b5335;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .s2-path-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .s2-unit {
+      position: absolute;
+      padding: 16px 24px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .s2-mewar {
+      left: 250px;
+      top: 410px;
+      width: 340px;
+      background: #9e2a22;
+      border: 3px solid #ffd166;
+      color: #fff5e1;
+    }
+    .s2-mughal {
+      left: 1330px;
+      top: 410px;
+      width: 340px;
+      background: #1d3e5e;
+      border: 3px solid #7ec8ff;
+      color: #eef7ff;
+    }
+    .s2-unit-num {
+      font-size: 40px;
+      line-height: 1.1;
+    }
+    .s2-unit-label {
+      font-size: 22px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .s2-pass-note {
+      position: absolute;
+      left: 690px;
+      top: 240px;
+      width: 540px;
+      padding: 14px 22px;
+      background: rgba(22, 17, 11, 0.92);
+      border: 2px solid #ffd166;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffd166;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2" data-width="1920" data-height="1080">
+    <div class="s2-header">
+      <div id="s2-badge" class="clip s2-badge" data-start="0.2" data-duration="12.6">
+        18 जून 1576 • हल्दीघाटी दर्रा (Battle Map)
+      </div>
+      <div id="s2-ratio" class="clip s2-ratio" data-start="1.0" data-duration="11.8">
+        सैन्य अनुपात: 1 : 4
+      </div>
+    </div>
+
+    <div class="s2-map">
+      <svg width="1536" height="620" viewBox="0 0 1536 620">
+        <!-- Aravalli cliffs forming the narrow pass -->
+        <polygon points="0,0 1536,0 1536,190 920,250 620,250 0,180" fill="#322518" stroke="#6b5335" stroke-width="2" />
+        <polygon points="0,620 1536,620 1536,430 920,370 620,370 0,440" fill="#322518" stroke="#6b5335" stroke-width="2" />
+        <text x="768" y="320" text-anchor="middle" fill="#e5d5b7" font-size="26" font-weight="700" font-family="NotoSansDevanagari">
+          संकराल दर्रा (हल्दीघाटी)
+        </text>
+        <!-- Mewar attack arrow -->
+        <path
+          id="s2-mewar-arrow"
+          class="s2-path-draw"
+          pathLength="100"
+          d="M 410 310 L 720 310 M 700 296 L 724 310 L 700 324"
+          fill="none"
+          stroke="#ff6b57"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <!-- Mughal blocked arrow -->
+        <path
+          id="s2-mughal-arrow"
+          class="s2-path-draw"
+          pathLength="100"
+          d="M 1126 310 L 820 310 M 840 296 L 816 310 L 840 324"
+          fill="none"
+          stroke="#7ec8ff"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <div id="s2-mewar" class="clip s2-unit s2-mewar" data-start="0.8" data-duration="12.0">
+      <div class="s2-unit-num">20,000</div>
+      <div class="s2-unit-label">महाराणा प्रताप + भील धनुर्धर</div>
+    </div>
+
+    <div id="s2-mughal" class="clip s2-unit s2-mughal" data-start="0.5" data-duration="12.3">
+      <div class="s2-unit-num">80,000</div>
+      <div class="s2-unit-label">मान सिंह • मुगल सेना + तोपखाना</div>
+    </div>
+
+    <div id="s2-note" class="clip s2-pass-note" data-start="6.0" data-duration="6.8">
+      संकरे दर्रे में मुगल तोपखाना बेकार हो गया!
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-badge", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 0.2);
+    tl.fromTo("#s2-ratio", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 1.0);
+    tl.fromTo("#s2-mughal", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.5);
+    tl.fromTo("#s2-mewar", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.8);
+    tl.to("#s2-mewar-arrow", { strokeDashoffset: 0, autoRound: false, duration: 1.4, ease: "power2.out" }, 2.2);
+    tl.to("#s2-mughal-arrow", { strokeDashoffset: 0, autoRound: false, duration: 1.4, ease: "power2.out" }, 2.2);
+    tl.to("#s2-mewar", { x: 180, duration: 1.8, ease: "power2.inOut" }, 3.8);
+    tl.to("#s2-mughal", { x: -160, duration: 1.8, ease: "power2.inOut" }, 3.8);
+    tl.fromTo("#s2-note", { opacity: 0, y: -16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 6.0);
+    window.__timelines["scene2"] = tl;
+  </script>
+</template>
