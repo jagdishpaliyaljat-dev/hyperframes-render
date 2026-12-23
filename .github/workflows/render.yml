@@ -161,6 +161,10 @@ jobs:
           fi
           echo "HYPERFRAMES_PYTHON=$HOME/.venvs/kokoro/bin/python3" >> "$GITHUB_ENV"
 
+      - name: Setup uv (for edge-tts Hindi narration)
+        if: steps.resolve.outputs.has_targets == 'true'
+        uses: astral-sh/setup-uv@v5
+
       - name: Ensure HyperFrames browser
         if: steps.resolve.outputs.has_targets == 'true'
         run: pnpm exec hyperframes browser ensure
@@ -168,6 +172,10 @@ jobs:
       - name: Verify HyperFrames cloud environment
         if: steps.resolve.outputs.has_targets == 'true'
         run: |
+          node -v
+          ffmpeg -version | head -n 1
+          uv --version
+          uvx --from edge-tts edge-tts --list-voices | grep hi-IN
           "$HYPERFRAMES_WHISPER_PATH" --help | head -n 5
           "$HYPERFRAMES_PYTHON" -c "import kokoro_onnx, soundfile; print('kokoro_onnx + soundfile ok')"
           pnpm exec hyperframes doctor --json
@@ -184,28 +192,38 @@ jobs:
           IFS=',' read -ra TARGET_LIST <<< "$TARGETS"
           for target in "${TARGET_LIST[@]}"; do
             if [ -f "projects/$target/assets/voiceover.txt" ]; then
-              echo "=== Generating Kokoro TTS voiceover for projects/$target ==="
+              TTS_PROVIDER="kokoro"
               TTS_VOICE="am_adam"
               TTS_SPEED="1.08"
               TTS_LANG=""
               if [ -f "projects/$target/assets/tts.json" ]; then
+                TTS_PROVIDER=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.provider ?? "kokoro");' "projects/$target/assets/tts.json")
                 TTS_VOICE=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.voice ?? "am_adam");' "projects/$target/assets/tts.json")
                 TTS_SPEED=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.speed ?? "1.08");' "projects/$target/assets/tts.json")
                 TTS_LANG=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.lang ?? "");' "projects/$target/assets/tts.json")
               fi
-              if [ -n "$TTS_LANG" ]; then
-                pnpm exec hyperframes tts \
-                  --text-file "projects/$target/assets/voiceover.txt" \
+              if [ "$TTS_PROVIDER" = "edge-tts" ] || [[ "$TTS_VOICE" == hi-IN-* ]]; then
+                echo "=== Generating edge-tts Hindi voiceover ($TTS_VOICE) for projects/$target ==="
+                uvx --from edge-tts edge-tts \
                   --voice "$TTS_VOICE" \
-                  --lang "$TTS_LANG" \
-                  --speed "$TTS_SPEED" \
-                  --output "projects/$target/assets/voiceover.wav"
+                  --file "projects/$target/assets/voiceover.txt" \
+                  --write-media "projects/$target/assets/voiceover.mp3"
               else
-                pnpm exec hyperframes tts \
-                  --text-file "projects/$target/assets/voiceover.txt" \
-                  --voice "$TTS_VOICE" \
-                  --speed "$TTS_SPEED" \
-                  --output "projects/$target/assets/voiceover.wav"
+                echo "=== Generating Kokoro TTS voiceover for projects/$target ==="
+                if [ -n "$TTS_LANG" ]; then
+                  pnpm exec hyperframes tts \
+                    --text-file "projects/$target/assets/voiceover.txt" \
+                    --voice "$TTS_VOICE" \
+                    --lang "$TTS_LANG" \
+                    --speed "$TTS_SPEED" \
+                    --output "projects/$target/assets/voiceover.wav"
+                else
+                  pnpm exec hyperframes tts \
+                    --text-file "projects/$target/assets/voiceover.txt" \
+                    --voice "$TTS_VOICE" \
+                    --speed "$TTS_SPEED" \
+                    --output "projects/$target/assets/voiceover.wav"
+                fi
               fi
             fi
             echo "=== Checking projects/$target ==="
