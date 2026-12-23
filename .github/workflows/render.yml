@@ -196,18 +196,36 @@ jobs:
               TTS_VOICE="am_adam"
               TTS_SPEED="1.08"
               TTS_LANG=""
+              TTS_RATE="+0%"
+              TTS_PITCH="+0Hz"
+              TTS_MASTER="false"
               if [ -f "projects/$target/assets/tts.json" ]; then
                 TTS_PROVIDER=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.provider ?? "kokoro");' "projects/$target/assets/tts.json")
                 TTS_VOICE=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.voice ?? "am_adam");' "projects/$target/assets/tts.json")
                 TTS_SPEED=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.speed ?? "1.08");' "projects/$target/assets/tts.json")
                 TTS_LANG=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.lang ?? "");' "projects/$target/assets/tts.json")
+                TTS_RATE=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.rate ?? "+0%");' "projects/$target/assets/tts.json")
+                TTS_PITCH=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(c.pitch ?? "+0Hz");' "projects/$target/assets/tts.json")
+                TTS_MASTER=$(node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(String(c.master ?? false));' "projects/$target/assets/tts.json")
               fi
               if [ "$TTS_PROVIDER" = "edge-tts" ] || [[ "$TTS_VOICE" == hi-IN-* ]]; then
-                echo "=== Generating edge-tts Hindi voiceover ($TTS_VOICE) for projects/$target ==="
+                echo "=== Generating edge-tts Hindi voiceover ($TTS_VOICE, rate=$TTS_RATE, pitch=$TTS_PITCH) for projects/$target ==="
                 uvx --from edge-tts edge-tts \
                   --voice "$TTS_VOICE" \
+                  --rate="$TTS_RATE" \
+                  --pitch="$TTS_PITCH" \
                   --file "projects/$target/assets/voiceover.txt" \
-                  --write-media "projects/$target/assets/voiceover.mp3"
+                  --write-media "projects/$target/assets/voiceover.raw.mp3"
+                if [ "$TTS_MASTER" = "true" ]; then
+                  echo "=== Mastering documentary voiceover with FFmpeg broadcast EQ + -16 LUFS ==="
+                  ffmpeg -y -i "projects/$target/assets/voiceover.raw.mp3" \
+                    -af "highpass=f=80,equalizer=f=180:width_type=o:width=1.2:g=3.5,equalizer=f=3200:width_type=o:width=1.5:g=2.5,equalizer=f=7500:width_type=o:width=1.5:g=-2.5,acompressor=threshold=-18dB:ratio=3:attack=15:release=180:makeup=3dB,loudnorm=I=-16:TP=-1.5:LRA=9" \
+                    -ar 48000 -b:a 192k "projects/$target/assets/voiceover.mp3"
+                  rm -f "projects/$target/assets/voiceover.raw.mp3"
+                else
+                  mv "projects/$target/assets/voiceover.raw.mp3" "projects/$target/assets/voiceover.mp3"
+                fi
+                ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "projects/$target/assets/voiceover.mp3" || true
               else
                 echo "=== Generating Kokoro TTS voiceover for projects/$target ==="
                 if [ -n "$TTS_LANG" ]; then

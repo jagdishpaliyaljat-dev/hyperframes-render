@@ -1,5 +1,8 @@
 {
   "provider": "edge-tts",
   "voice": "hi-IN-MadhurNeural",
-  "lang": "hi-IN"
+  "lang": "hi-IN",
+  "rate": "-7%",
+  "pitch": "-6Hz",
+  "master": true
 }
